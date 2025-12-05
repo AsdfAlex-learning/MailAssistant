@@ -11,25 +11,92 @@ ENV/
 
 # 数据文件
 data/*.db
-data/*.sqlite
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
 
-# 模型缓存
-models/
+# C extensions
+*.so
 
-# IDE
-.idea/
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# VS Code
 .vscode/
-*.swp
-*.swo
 
-# 系统文件
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.idea/
+*.iml
+
+# OS files
 .DS_Store
 Thumbs.db
 
-# 日志
+# Logs
 *.log
-logs/
 
+# Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Models and data
+models/
+data/
 # 环境变量
 .env
 .env.local
