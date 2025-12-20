@@ -28,22 +28,29 @@ class MailParser:
         else:
             raise ValueError(f"不支持的文件格式: {file_ext}")
     
-    def _parse_txt(self, content: bytes) -> str:
+    def _parse_txt(self, content: Union[bytes, str]) -> str:
         """解析TXT格式邮件"""
+        # 如果已经是 str，直接返回
+        if isinstance(content, str):
+            return content.strip()
+
         # 尝试多种编码
         encodings = ["utf-8", "gbk", "gb2312", "latin-1"]
-        
+
         for encoding in encodings:
             try:
                 return content.decode(encoding).strip()
-            except UnicodeDecodeError:
+            except (UnicodeDecodeError, AttributeError):
                 continue
-        
+
         # 最后尝试忽略错误
         return content.decode("utf-8", errors="ignore").strip()
     
-    def _parse_eml(self, content: bytes) -> str:
+    def _parse_eml(self, content: Union[bytes, str]) -> str:
         """解析EML格式邮件"""
+        if isinstance(content, str):
+            content = content.encode("utf-8")
+
         parser = BytesParser(policy=policy.default)
         msg = parser.parsebytes(content)
         

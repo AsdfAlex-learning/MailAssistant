@@ -10,7 +10,7 @@ venv/
 ENV/
 
 # 数据文件
-data/*.db
+data
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
